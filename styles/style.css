@@ -1,19 +1,25 @@
-/* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
+/* Основные стили проекта */
+
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 375px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
 
 .page {
-  /* Задаем фон и шрифт для всей страницы */
   background-image: var(--bg-image);
   background-color: var(--bg-color);
   background-position: center;
   background-size: cover;
   background-attachment: fixed;
   
-  font-family: var(--font-family);
+  font-family: var(--font-family), monospace;
   font-size: var(--font-size-base);
   color: var(--text-color);
   
-  /* Чтобы избежать горизонтального скролла */
-  overflow-x: hidden; 
+  overflow-x: hidden;
 }
 
 /* --- Шапка (Header) --- */
@@ -21,12 +27,12 @@
   position: relative;
   display: grid;
   grid-template-rows: 1fr min-content 1fr;
-  height: 100vh;
-  min-height: 668px; /* Значение из макета */
+  height: 100vh; /* Исправление пункта 6 */
+  min-height: 668px; 
   padding: 10px;
 }
 
-/* Декоративные уголки (для шапки и футера) */
+/* Декоративные уголки */
 .decorated-zone::before,
 .decorated-zone::after {
   content: '';
@@ -35,12 +41,14 @@
   height: 25px;
   border: 1px solid var(--accent-color);
 }
+
 .decorated-zone::before {
   top: 10px;
   right: 10px;
   border-left: none;
   border-bottom: none;
 }
+
 .decorated-zone::after {
   bottom: 10px;
   left: 10px;
@@ -48,7 +56,7 @@
   border-top: none;
 }
 
-/* Надпись REC в темной теме */
+/* Надпись REC */
 .header__rec {
   position: absolute;
   top: 10px;
@@ -58,7 +66,9 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  font-size: 18px;
 }
+
 .header__rec::after {
   content: '';
   width: 9px;
@@ -68,15 +78,20 @@
   box-shadow: 0 0 4px 2px var(--accent-color);
 }
 
-/* Кнопки переключения тем */
+/* Меню тем */
 .header__theme-menu {
   justify-self: end;
   align-self: center;
 }
+
 .header__theme-menu-list {
   display: flex;
   gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
+
 .header__theme-menu-button {
   background-color: transparent;
   border: 1px solid transparent;
@@ -84,39 +99,51 @@
   text-transform: lowercase;
   padding: 2px 13px;
   cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
 }
+
 .header__theme-menu-button:hover {
-  border: 1px solid rgba(255, 0, 112, 0.4); /* Полупрозрачная рамка */
+  border: 1px solid rgba(255, 0, 112, 0.4);
 }
+
 .header__theme-menu-button:focus-visible {
   outline: none;
   border-bottom: 1px solid var(--accent-color);
 }
+
 .header__theme-menu-button_active {
   border: 1px solid var(--accent-color);
-  pointer-events: none; /* Делаем неактивной */
+  pointer-events: none;
 }
 
-/* Заголовок */
+/* Заголовок H1 */
 .header__title {
-  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem); /* Формула для мобилки */
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
   color: var(--accent-color);
   text-shadow: 4px 4px 0 var(--accent-color);
   line-height: 0.82;
-  margin-left: -10px; /* Выравнивание по левому краю */
+  margin-left: -10px; 
 }
 
-/* Декоративная плашка с текстом */
+/* Плашка с текстом */
 .title-decor {
   background-color: var(--title-decor-bg);
   color: var(--title-decor-text);
-  font-weight: var(--font-weight-bold);
+  font-weight: 700;
   padding: 4px 10px;
+}
+
+.header__subtitle {
+  justify-self: start;
+  align-self: end;
+  margin-bottom: 20px;
+  max-width: 90%;
 }
 
 /* --- Основной контент --- */
 .main {
-  padding: var(--padding-section);
+  padding: 40px 10px;
   display: grid;
   gap: 50px;
 }
@@ -129,6 +156,12 @@
 .section__title {
   font-size: 18px;
   color: var(--accent-color);
+  margin: 0;
+}
+
+.section__content {
+  display: grid;
+  gap: 20px;
 }
 
 .card {
@@ -137,21 +170,24 @@
 }
 
 .card__title {
-  /* Переопределяем начертание для секции "Как концентрироваться лучше..." */
+  font-size: 18px;
+  margin: 0;
 }
 
 .card__text {
   line-height: 1.3;
+  margin: 0;
 }
 
-/* Ссылки */
 .link {
   text-decoration: none;
   text-shadow: 2px 2px 0 var(--accent-color);
 }
+
 .link:hover {
   border-bottom: 1px solid var(--text-color);
 }
+
 .link:focus-visible {
   outline: none;
   border: 1px solid var(--text-color);
@@ -160,12 +196,19 @@
 /* --- Галерея --- */
 .gallery {
   display: grid;
+  gap: 20px;
+}
+
+.gallery__grid {
+  display: grid;
   gap: 10px;
 }
+
 .gallery__image {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 /* --- Футер --- */
@@ -173,52 +216,64 @@
   position: relative;
   display: grid;
   place-items: center;
-  height: 100vh;
+  height: 100vh; /* Исправление пункта 7 */
   min-height: 668px;
   padding: 10px;
 }
+
 .footer__title {
   font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
   color: var(--accent-color);
   text-shadow: 4px 4px 0 var(--accent-color);
+  margin: 0;
 }
 
-/* --- Адаптивность (Медиазапросы) --- */
+/* --- Медиазапросы (Адаптив) --- */
 
 @media (min-width: 768px) {
   .header__title,
   .footer__title {
-    /* Формула для планшета и десктопа */
     font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
   }
   
   .main {
     padding: 60px 20px;
+    gap: 80px;
   }
 
-  /* Расположение секций в гридах для планшета (пример) */
   .section {
     grid-template-columns: 1fr 2fr;
+    gap: 20px;
   }
   
-  .gallery {
+  .section__content {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery__grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 1024px) {
   .header__theme-menu {
-    /* Центрирование меню на десктопе (если нужно по макету) */
     justify-self: center; 
+    align-self: start;
   }
   
-  .section {
-    grid-template-columns: 1fr 2fr;
-  }
-  
-  .gallery {
+  .section__content {
     grid-template-columns: repeat(3, 1fr);
   }
+  
+  .gallery__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .gallery__image:nth-child(1) {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+}
   
   .gallery__image:nth-child(1) {
     grid-column: span 2; /* Пример выделения картинки в сетке */
