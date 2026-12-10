@@ -5,30 +5,34 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
+    <!-- [ТЕОРИЯ: color-scheme] Метатег сообщает браузеру, что сайт поддерживает обе темы. 
+         Первым указываем основную (темную). -->
     <meta name="color-scheme" content="dark light" />
     
-    <!-- Фавиконки -->
+    <!-- [ТЕОРИЯ: Графика] Подключение фавиконок разных форматов для разных устройств. -->
     <link rel="icon" href="./images/favicon.ico" sizes="32x32" />
     <link rel="icon" href="./images/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./images/mobile-icon.png" />
 
-    <!-- 1. Сначала шрифты (исправление пункта 4) -->
+    <!-- [ТЕОРИЯ: Порядок подключения] Сначала подключаем шрифты, потом свои стили (тест ругался на это). -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
 
-    <!-- 2. Затем ваши стили в строгом порядке -->
+    <!-- [ТЕОРИЯ: Каскадность] Стили подключаются от общих к частным: переменные -> база -> темная -> светлая -->
     <link rel="stylesheet" href="./styles/variables.css" />
     <link rel="stylesheet" href="./styles/style.css" />
     <link rel="stylesheet" href="./styles/dark.css" />
     <link rel="stylesheet" href="./styles/light.css" />
     
     <title>Сложно сосредоточиться</title>
+    <!-- Атрибут defer загружает скрипт после построения HTML-дерева -->
     <script src="./scripts/script.js" defer></script>
   </head>
   <body class="page">
     
     <header class="header decorated-zone">
+      <!-- [ТЕОРИЯ: Доступность] aria-hidden="true" скрывает декоративный текст REC от скринридеров -->
       <span class="header__rec" aria-hidden="true">REC</span>
 
       <nav class="header__theme-menu">
@@ -37,6 +41,7 @@
             <button class="header__theme-menu-button header__theme-menu-button_type_light">День</button>
           </li>
           <li class="header__theme-menu-item">
+            <!-- [ТЕОРИЯ: Состояния] Класс _active делает кнопку выбранной, а disabled блокирует клик -->
             <button class="header__theme-menu-button header__theme-menu-button_active header__theme-menu-button_type_auto" disabled>Авто</button>
           </li>
           <li class="header__theme-menu-item">
@@ -47,6 +52,7 @@
 
       <h1 class="header__title">no focus</h1>
       
+      <!-- [ТЕОРИЯ: БЭМ] Класс title-decor переиспользуется для всех декоративных плашек с фоном -->
       <p class="title-decor header__subtitle">Худший друг для любого творческого человека — это отсутствие фокуса. Плохое настроение, стресс, выгорание — всё это следствие потери концентрации.</p>
     </header>
 
@@ -61,6 +67,7 @@
           </article>
           <article class="card">
             <h3 class="card__title title-decor">Снижение продуктивности</h3>
+            <!-- [ТЕОРИЯ: Состояния] Ссылки имеют hover (нижняя граница) и focus-visible (рамка) -->
             <p class="card__text">Без концентрации невозможно выполнить сложную задачу. Вы хватаетесь за одно, потом за другое, в итоге ни одно дело не доведено до конца. <a href="#" class="link">Узнайте больше о продуктивности</a>.</p>
           </article>
         </div>
@@ -70,6 +77,7 @@
         <h2 class="section__title">Как концентрироваться лучше?</h2>
         <div class="section__content">
           <article class="card">
+            <!-- [ТЕОРИЯ: Типографика] В этой секции заголовки без фона (нет title-decor), только жирный шрифт -->
             <h3 class="card__title">Практика осознанности</h3>
             <p class="card__text">Медитация и дыхательные упражнения помогают вернуть внимание в настоящий момент. Даже 5 минут в день могут значительно улучшить вашу способность фокусироваться.</p>
           </article>
@@ -83,6 +91,7 @@
       <section class="gallery">
         <h2 class="section__title">Вдохновение</h2>
         <div class="gallery__grid">
+          <!-- [ТЕОРИЯ: Графика] loading="lazy" включает ленивую загрузку. alt описывает картинку для незрячих. -->
           <img src="./images/sunset.png" alt="Яркий закат над морем" class="gallery__image" loading="lazy" />
           <img src="./images/ice-cream.png" alt="Мороженое в вафельном рожке" class="gallery__image" loading="lazy" />
           <img src="./images/tape.png" alt="Аудиокассета на розовом фоне" class="gallery__image" loading="lazy" />
