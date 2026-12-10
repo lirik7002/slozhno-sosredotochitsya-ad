@@ -4,7 +4,7 @@
   --accent-color: #ff0070;
   --title-decor-bg: #ff0070;
   --title-decor-text: #000028;
-  --bg-image: url('../images/cover-image.png'); 
+  --bg-image: url('images/cover-image.png'); 
   --font-family: 'IBM Plex Mono', monospace;
   --font-size-base: 18px;
 }
