@@ -1,14 +1,17 @@
 /* Основные стили проекта */
 
+/* [ТЕОРИЯ: Сброс стилей] Убираем браузерные отступы у body (на это ругался тест) */
 body {
   margin: 0;
   padding: 0;
+  /* [ТЕОРИЯ: Адаптивность] Задаем минимальную и максимальную ширину для "резиновости" */
   min-width: 375px;
   max-width: 1440px;
-  margin: 0 auto;
+  margin: 0 auto; /* Центрируем контент на больших экранах */
 }
 
 .page {
+  /* [ТЕОРИЯ: Фон] Фиксируем фон (fixed), чтобы при прокрутке картинка оставалась на месте */
   background-image: var(--bg-image);
   background-color: var(--bg-color);
   background-position: center;
@@ -19,6 +22,7 @@ body {
   font-size: var(--font-size-base);
   color: var(--text-color);
   
+  /* [ТЕОРИЯ: Горизонтальный скролл] Скрываем всё, что может вылезти за пределы экрана */
   overflow-x: hidden;
 }
 
@@ -26,13 +30,15 @@ body {
 .header {
   position: relative;
   display: grid;
+  /* [ТЕОРИЯ: Grid] Три строки: 1fr (верх), min-content (заголовок), 1fr (низ) для центрирования */
   grid-template-rows: 1fr min-content 1fr;
-  height: 100vh; /* Исправление пункта 6 */
+  /* [ТЕОРИЯ: Viewport Units] 100vh = высота окна браузера. Тест проверяет это. */
+  height: 100vh; 
   min-height: 668px; 
   padding: 10px;
 }
 
-/* Декоративные уголки */
+/* [ТЕОРИЯ: Псевдоэлементы] Декоративные уголки. Не создают лишних тегов в HTML. */
 .decorated-zone::before,
 .decorated-zone::after {
   content: '';
@@ -56,7 +62,7 @@ body {
   border-top: none;
 }
 
-/* Надпись REC */
+/* [ТЕОРИЯ: Псевдоэлементы] Красная точка для REC */
 .header__rec {
   position: absolute;
   top: 10px;
@@ -103,30 +109,34 @@ body {
   font-size: inherit;
 }
 
+/* [ТЕОРИЯ: Состояния] При наведении - полупрозрачная рамка */
 .header__theme-menu-button:hover {
   border: 1px solid rgba(255, 0, 112, 0.4);
 }
 
+/* [ТЕОРИЯ: :focus-visible] Обводка появляется только при навигации с клавиатуры */
 .header__theme-menu-button:focus-visible {
   outline: none;
   border-bottom: 1px solid var(--accent-color);
 }
 
+/* [ТЕОРИЯ: Состояния] Активная кнопка имеет сплошную рамку и не реагирует на клик */
 .header__theme-menu-button_active {
   border: 1px solid var(--accent-color);
   pointer-events: none;
 }
 
-/* Заголовок H1 */
+/* [ТЕОРИЯ: clamp()] Плавное масштабирование заголовка. Тест проверяет размеры. */
 .header__title {
   font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
   color: var(--accent-color);
+  /* [ТЕОРИЯ: Текстовые эффекты] Тень заголовка */
   text-shadow: 4px 4px 0 var(--accent-color);
   line-height: 0.82;
   margin-left: -10px; 
 }
 
-/* Плашка с текстом */
+/* [ТЕОРИЯ: БЭМ] Универсальный класс для декоративных плашек */
 .title-decor {
   background-color: var(--title-decor-bg);
   color: var(--title-decor-text);
@@ -179,6 +189,7 @@ body {
   margin: 0;
 }
 
+/* [ТЕОРИЯ: Текст] Ссылки с тенью и состояниями */
 .link {
   text-decoration: none;
   text-shadow: 2px 2px 0 var(--accent-color);
@@ -207,6 +218,7 @@ body {
 .gallery__image {
   width: 100%;
   height: 100%;
+  /* [ТЕОРИЯ: Графика] object-fit: cover позволяет картинке заполнить блок без искажения пропорций */
   object-fit: cover;
   display: block;
 }
@@ -216,7 +228,8 @@ body {
   position: relative;
   display: grid;
   place-items: center;
-  height: 100vh; /* Исправление пункта 7 */
+  /* [ТЕОРИЯ: Viewport Units] Footer тоже занимает всю высоту экрана (пункт теста 7) */
+  height: 100vh; 
   min-height: 668px;
   padding: 10px;
 }
@@ -230,9 +243,11 @@ body {
 
 /* --- Медиазапросы (Адаптив) --- */
 
+/* [ТЕОРИЯ: Mobile First] Базовые стили для мобилки. Теперь адаптируем под планшет. */
 @media (min-width: 768px) {
   .header__title,
   .footer__title {
+    /* Размер шрифта для планшетов и десктопов */
     font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
   }
   
@@ -241,6 +256,7 @@ body {
     gap: 80px;
   }
 
+  /* [ТЕОРИЯ: Grid] Перестраиваем сетку в 2 колонки */
   .section {
     grid-template-columns: 1fr 2fr;
     gap: 20px;
@@ -255,12 +271,14 @@ body {
   }
 }
 
+/* [ТЕОРИЯ: Адаптивность] Для десктопов от 1024px */
 @media (min-width: 1024px) {
   .header__theme-menu {
     justify-self: center; 
     align-self: start;
   }
   
+  /* Перестраиваем карточки в 3 колонки */
   .section__content {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -269,13 +287,9 @@ body {
     grid-template-columns: repeat(3, 1fr);
   }
   
+  /* [ТЕОРИЯ: Grid] Выделяем первую картинку на 2 колонки и 2 строки (если так в макете) */
   .gallery__image:nth-child(1) {
     grid-column: span 2;
     grid-row: span 2;
-  }
-}
-  
-  .gallery__image:nth-child(1) {
-    grid-column: span 2; /* Пример выделения картинки в сетке */
   }
 }
