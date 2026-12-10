@@ -1,25 +1,10 @@
-/*
-  Переменные для вашего проекта
-  и их переопределение под различные устройства
-*/
-
 :root {
-  /* Цвета для темной темы (по умолчанию) */
   --bg-color: #000028;
   --text-color: #f1b2ce;
   --accent-color: #ff0070;
   --title-decor-bg: #ff0070;
   --title-decor-text: #000028;
-  
-  /* Фоновая картинка для темной темы */
-  --bg-image: url('images/cover-image-dark.png'); /* Укажите правильный путь к вашей картинке */
-  
-  /* Шрифты */
+  --bg-image: url('../images/cover-image.png'); 
   --font-family: 'IBM Plex Mono', monospace;
   --font-size-base: 18px;
-  --font-weight-regular: 400;
-  --font-weight-bold: 700;
-  
-  /* Отступы */
-  --padding-section: 40px 10px;
 }
