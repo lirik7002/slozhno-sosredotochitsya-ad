@@ -4,22 +4,33 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Добавляем метатег для цветовых схем -->
+    
+    <!-- Метатег цветовой схемы (основная - тёмная) -->
     <meta name="color-scheme" content="dark light" />
     
-    <!-- ПОДКЛЮЧАЕМ СТИЛИ В ПРАВИЛЬНОМ ПОРЯДКЕ -->
-    <link rel="stylesheet" href="styles/variables.css" />
-    <link rel="stylesheet" href="styles/style.css" />
-    <link rel="stylesheet" href="styles/dark.css" />
-    <link rel="stylesheet" href="styles/light.css" />
+    <!-- Фавиконки -->
+    <link rel="icon" href="./images/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="./images/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./images/mobile-icon.png" />
+
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Стили в строгом порядке -->
+    <link rel="stylesheet" href="./styles/variables.css" />
+    <link rel="stylesheet" href="./styles/style.css" />
+    <link rel="stylesheet" href="./styles/dark.css" />
+    <link rel="stylesheet" href="./styles/light.css" />
     
     <title>Сложно сосредоточиться</title>
     <script src="./scripts/script.js" defer></script>
   </head>
   <body class="page">
+    
     <!-- ШАПКА -->
     <header class="header decorated-zone">
-      <!-- Декоративная надпись REC (видна только в темной теме) -->
       <span class="header__rec" aria-hidden="true">REC</span>
 
       <nav class="header__theme-menu">
@@ -36,24 +47,53 @@
         </ul>
       </nav>
 
-      <!-- Заголовок -->
       <h1 class="header__title">no focus</h1>
       
-      <!-- Декоративная плашка -->
-      <p class="title-decor">Худший друг для любого творческого человека — это отсутствие фокуса. Плохое настроение, стресс, выгорание — всё это следствие потери концентрации.</p>
+      <p class="title-decor header__subtitle">Худший друг для любого творческого человека — это отсутствие фокуса. Плохое настроение, стресс, выгорание — всё это следствие потери концентрации.</p>
     </header>
 
     <!-- ОСНОВНОЙ КОНТЕНТ -->
     <main class="main">
+      
       <section class="section">
         <h2 class="section__title">Чем опасен недостаток внимания?</h2>
-        <article class="card">
-          <h3 class="card__title title-decor">Рассеянность и забывчивость</h3>
-          <p class="card__text">Когда вы не можете сосредоточиться, ваш мозг не удерживает информацию. Вы забываете, что хотели сделать, куда положили ключи и о чем говорили с коллегой.</p>
-        </article>
+        <div class="section__content">
+          <article class="card">
+            <h3 class="card__title title-decor">Рассеянность и забывчивость</h3>
+            <p class="card__text">Когда вы не можете сосредоточиться, ваш мозг не удерживает информацию. Вы забываете, что хотели сделать, куда положили ключи и о чем говорили с коллегой.</p>
+          </article>
+          <article class="card">
+            <h3 class="card__title title-decor">Снижение продуктивности</h3>
+            <p class="card__text">Без концентрации невозможно выполнить сложную задачу. Вы хватаетесь за одно, потом за другое, в итоге ни одно дело не доведено до конца. <a href="#" class="link">Узнайте больше о продуктивности</a>.</p>
+          </article>
+        </div>
       </section>
-      
-      <!-- Здесь будут другие секции... -->
+
+      <section class="section">
+        <h2 class="section__title">Как концентрироваться лучше?</h2>
+        <div class="section__content">
+          <article class="card">
+            <h3 class="card__title">Практика осознанности</h3>
+            <p class="card__text">Медитация и дыхательные упражнения помогают вернуть внимание в настоящий момент. Даже 5 минут в день могут значительно улучшить вашу способность фокусироваться.</p>
+          </article>
+          <article class="card">
+            <h3 class="card__title">Режим труда и отдыха</h3>
+            <p class="card__text">Метод Pomodoro (25 минут работы, 5 минут отдыха) помогает сохранять высокий уровень концентрации на протяжении всего дня без переутомления.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="gallery">
+        <h2 class="section__title">Вдохновение</h2>
+        <div class="gallery__grid">
+          <img src="./images/sunset.png" alt="Яркий закат над морем" class="gallery__image" loading="lazy" />
+          <img src="./images/ice-cream.png" alt="Мороженое в вафельном рожке" class="gallery__image" loading="lazy" />
+          <img src="./images/tape.png" alt="Аудиокассета на розовом фоне" class="gallery__image" loading="lazy" />
+          <img src="./images/books.png" alt="Стопка книг" class="gallery__image" loading="lazy" />
+          <img src="./images/street.png" alt="Ночная улица с неоновыми вывесками" class="gallery__image" loading="lazy" />
+        </div>
+      </section>
+
     </main>
 
     <!-- ПОДВАЛ -->
