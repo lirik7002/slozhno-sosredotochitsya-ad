@@ -12,7 +12,7 @@
   --title-decor-text: #000028;
   
   /* Фоновая картинка для темной темы */
-  --bg-image: url('../images/cover-dark.jpg'); /* Укажите правильный путь к вашей картинке */
+  --bg-image: url('images/cover-image-dark.png'); /* Укажите правильный путь к вашей картинке */
   
   /* Шрифты */
   --font-family: 'IBM Plex Mono', monospace;
