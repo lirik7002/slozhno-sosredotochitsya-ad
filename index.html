@@ -4,37 +4,61 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Добавляем метатег для цветовых схем -->
+    <meta name="color-scheme" content="dark light" />
+    
+    <!-- ПОДКЛЮЧАЕМ СТИЛИ В ПРАВИЛЬНОМ ПОРЯДКЕ -->
+    <link rel="stylesheet" href="./styles/variables.css" />
+    <link rel="stylesheet" href="./styles/style.css" />
+    <link rel="stylesheet" href="./styles/dark.css" />
+    <link rel="stylesheet" href="./styles/light.css" />
+    
     <title>Сложно сосредоточиться</title>
-    <script src="./scripts/script.js"></script>
+    <script src="./scripts/script.js" defer></script>
   </head>
   <body class="page">
+    <!-- ШАПКА -->
     <header class="header decorated-zone">
+      <!-- Декоративная надпись REC (видна только в темной теме) -->
+      <span class="header__rec" aria-hidden="true">REC</span>
+
       <nav class="header__theme-menu">
         <ul class="header__theme-menu-list">
           <li class="header__theme-menu-item">
-            <button
-              class="header__theme-menu-button header__theme-menu-button_type_light"
-            >
-              День
-            </button>
+            <button class="header__theme-menu-button header__theme-menu-button_type_light">День</button>
           </li>
           <li class="header__theme-menu-item">
-            <button
-              class="header__theme-menu-button header__theme-menu-button_active header__theme-menu-button_type_auto"
-              disabled
-            >
-              Авто
-            </button>
+            <button class="header__theme-menu-button header__theme-menu-button_active header__theme-menu-button_type_auto" disabled>Авто</button>
           </li>
           <li class="header__theme-menu-item">
-            <button
-              class="header__theme-menu-button header__theme-menu-button_type_dark"
-            >
-              Неон
-            </button>
+            <button class="header__theme-menu-button header__theme-menu-button_type_dark">Неон</button>
           </li>
         </ul>
       </nav>
+
+      <!-- Заголовок -->
+      <h1 class="header__title">no focus</h1>
+      
+      <!-- Декоративная плашка -->
+      <p class="title-decor">Худший друг для любого творческого человека — это отсутствие фокуса. Плохое настроение, стресс, выгорание — всё это следствие потери концентрации.</p>
     </header>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main class="main">
+      <section class="section">
+        <h2 class="section__title">Чем опасен недостаток внимания?</h2>
+        <article class="card">
+          <h3 class="card__title title-decor">Рассеянность и забывчивость</h3>
+          <p class="card__text">Когда вы не можете сосредоточиться, ваш мозг не удерживает информацию. Вы забываете, что хотели сделать, куда положили ключи и о чем говорили с коллегой.</p>
+        </article>
+      </section>
+      
+      <!-- Здесь будут другие секции... -->
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer class="footer decorated-zone">
+      <h2 class="footer__title">focus</h2>
+    </footer>
   </body>
 </html>
