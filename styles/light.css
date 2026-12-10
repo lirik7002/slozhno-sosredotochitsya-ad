@@ -10,7 +10,7 @@
   --accent-color: #ff8dcb;
   --title-decor-bg: #ff8dcb;
   --title-decor-text: #353430;
-  --bg-image: url('../images/cover-light.jpg');
+  --bg-image: url('images/cover-image-light.png');
 }
 
 /* Скрываем декоративный REC в светлой теме */
