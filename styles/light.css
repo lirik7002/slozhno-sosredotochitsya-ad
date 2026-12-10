@@ -1,33 +1,24 @@
-/*
-  Специально для светлой темы при наличии класса.
-  Здесь окажутся стили, которые нужно переопределить принудительно,
-  переключая тему
-*/
-
 :root.theme-light {
   --bg-color: #fff1f7;
   --text-color: #353430;
   --accent-color: #ff8dcb;
   --title-decor-bg: #ff8dcb;
   --title-decor-text: #353430;
-  --bg-image: url('images/cover-image-light.png');
+  --bg-image: url('../images/cover-image.png');
 }
 
-/* Скрываем декоративный REC в светлой теме */
 .theme-light .header__rec {
   display: none;
 }
 
-/* Стили для светлой темы, если у пользователя в системе выбрана светлая тема */
 @media (prefers-color-scheme: light) {
   :root {
-    /* Дублируем те же переменные, что и для theme-light */
     --bg-color: #fff1f7;
     --text-color: #353430;
     --accent-color: #ff8dcb;
     --title-decor-bg: #ff8dcb;
     --title-decor-text: #353430;
-    --bg-image: url('../images/cover-light.jpg');
+    --bg-image: url('../images/cover-image.png');
   }
 
   .header__rec {
