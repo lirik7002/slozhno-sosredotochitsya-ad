@@ -5,17 +5,14 @@
 */
 
 :root.theme-dark {
-  /* Дублируем переменные темной темы (они совпадают с variables.css) */
   --bg-color: #000028;
   --text-color: #f1b2ce;
   --accent-color: #ff0070;
   --title-decor-bg: #ff0070;
   --title-decor-text: #000028;
-  --bg-image: url('images/cover-image-dark.png');
-}
+  --bg-image: url('../images/cover-image.png');
+} /* Скобка перенесена на новую строку */
 
-/* Скрываем надпись REC, если она не нужна в других темах, 
-   но в темной она должна быть видна. */
 .theme-dark .header__rec {
   display: flex; 
 }
