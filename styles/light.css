@@ -4,7 +4,12 @@
   --accent-color: #ff8dcb;
   --title-decor-bg: #ff8dcb;
   --title-decor-text: #353430;
-  --bg-image: url('images/cover-light-image.png');
+  --bg-image: url('../images/cover-image-light.png');
+  --main-title-color: #ffc2e6;
+  --main-title-shadow: #ff8dcb;
+  --button-hover: rgb(53 52 48 / 40%);
+  --menu-color: #353430;
+  --section-title-color: #353430;
 }
 
 .theme-light .header__rec {
@@ -18,7 +23,12 @@
     --accent-color: #ff8dcb;
     --title-decor-bg: #ff8dcb;
     --title-decor-text: #353430;
-    --bg-image: url('images/cover-light-image.png');
+    --bg-image: url('../images/cover-image-light.png');
+    --main-title-color: #ffc2e6;
+    --main-title-shadow: #ff8dcb;
+    --button-hover: rgb(53 52 48 / 40%);
+    --menu-color: #353430;
+    --section-title-color: #353430;
   }
 
   .header__rec {
