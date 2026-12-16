@@ -18,7 +18,7 @@ body {
   background-size: cover;
   background-attachment: fixed;
   
-  font-family: var(--font-family), monospace;
+  font-family: var(--font-family);
   font-size: var(--font-size-base);
   color: var(--text-color);
   
@@ -111,7 +111,7 @@ body {
 
 /* [ТЕОРИЯ: Состояния] При наведении - полупрозрачная рамка */
 .header__theme-menu-button:hover {
-  border: 1px solid rgba(255, 0, 112, 0.4);
+  border: 1px solid var(--button-hover);
 }
 
 /* [ТЕОРИЯ: :focus-visible] Обводка появляется только при навигации с клавиатуры */
@@ -126,14 +126,15 @@ body {
   pointer-events: none;
 }
 
-/* [ТЕОРИЯ: clamp()] Плавное масштабирование заголовка. Тест проверяет размеры. */
+/* [ТЕОРИЯ: clamp()] Плавное масштабирование заголовка: 116px при 375px, 120px при 768px.
+   Тест проверяет размеры. */
 .header__title {
   font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
-  color: var(--accent-color);
+  color: var(--main-title-color);
   /* [ТЕОРИЯ: Текстовые эффекты] Тень заголовка */
-  text-shadow: 4px 4px 0 var(--accent-color);
+  text-shadow: 4px 4px 0 var(--main-title-shadow);
   line-height: 0.82;
-  margin-left: -10px; 
+  margin-left: -10px;
 }
 
 /* [ТЕОРИЯ: БЭМ] Универсальный класс для декоративных плашек */
@@ -236,8 +237,8 @@ body {
 
 .footer__title {
   font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
-  color: var(--accent-color);
-  text-shadow: 4px 4px 0 var(--accent-color);
+  color: var(--main-title-color);
+  text-shadow: 4px 4px 0 var(--main-title-shadow);
   margin: 0;
 }
 
@@ -247,7 +248,7 @@ body {
 @media (min-width: 768px) {
   .header__title,
   .footer__title {
-    /* Размер шрифта для планшетов и десктопов */
+    /* Размер шрифта для планшетов и десктопов: 120px при 768px, 157px при 1024px */
     font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
   }
   
@@ -262,12 +263,44 @@ body {
     gap: 20px;
   }
   
+  /* [ТЕОРИЯ: auto-fit + minmax()] Колонок столько, сколько карточек помещается:
+     две на планшете, до трёх на десктопе. Пустые колонки схлопываются. */
   .section__content {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   }
 
+  /* [ТЕОРИЯ: Grid] Сетка 9×10 почти квадратных ячеек. Размеры областей повторяют
+     пропорции самих файлов (5:2, 1:1, 3:2), поэтому картинки почти не обрезаются. */
   .gallery__grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-rows: repeat(10, minmax(0, 1fr));
+    aspect-ratio: 9 / 10;
+    min-height: 0;
+  }
+
+  .gallery__image {
+    min-height: 0;
+  }
+
+  /* grid-area: строка-начало / колонка-начало / строка-конец / колонка-конец */
+  .gallery__image_place_sunset {
+    grid-area: 1 / 1 / 3 / 6;
+  }
+
+  .gallery__image_place_ice-cream {
+    grid-area: 1 / 6 / 5 / 10;
+  }
+
+  .gallery__image_place_tape {
+    grid-area: 3 / 1 / 5 / 4;
+  }
+
+  .gallery__image_place_books {
+    grid-area: 3 / 4 / 5 / 6;
+  }
+
+  .gallery__image_place_street {
+    grid-area: 5 / 1 / 11 / 10;
   }
 }
 
@@ -276,20 +309,5 @@ body {
   .header__theme-menu {
     justify-self: center; 
     align-self: start;
-  }
-  
-  /* Перестраиваем карточки в 3 колонки */
-  .section__content {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  
-  .gallery__grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  
-  /* [ТЕОРИЯ: Grid] Выделяем первую картинку на 2 колонки и 2 строки (если так в макете) */
-  .gallery__image:nth-child(1) {
-    grid-column: span 2;
-    grid-row: span 2;
   }
 }
